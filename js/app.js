@@ -15,7 +15,7 @@
   const modeMax = { peak: 1, core: 2, recommended: 3, curated: 4 };
   const pageTitles = {
     dashboard: 'Dashboard', master: 'Master Flow', phases: 'Phases', roadmaps: 'Roadmaps', events: 'Events', stories: 'Great Stories',
-    ultimate: 'Ultimate Universe', elseworlds: 'Elseworlds & Crossovers', stats: 'Stats', settings: 'Settings'
+    ultimate: 'Ultimate Universe', max: 'Marvel MAX', elseworlds: 'Elseworlds & Crossovers', stats: 'Stats', settings: 'Settings'
   };
 
   const itemsById = Object.fromEntries(DATA.items.map(item => [item.id, item]));
@@ -39,7 +39,7 @@
   let activePhase = 'all';
   let settings = loadSettings();
   let filters = {
-    master: createFilter(), events: createFilter(), stories: createFilter(), ultimate: createFilter(), elseworlds: createFilter(), roadmaps: createFilter()
+    master: createFilter(), events: createFilter(), stories: createFilter(), ultimate: createFilter(), elseworlds: createFilter(), max: createFilter(), roadmaps: createFilter()
   };
   filters.master.phase = settings.masterPhase || 'phase-0';
 
@@ -642,7 +642,7 @@
     if (tab === 'optional') return all.filter(item => item.priority === 'Optional' && item.kind !== 'event');
     if (tab === 'events') return all.filter(item => item.kind === 'event');
     if (tab === 'stories') return all.filter(item => item.categories.includes('Great Stories') || item.page === 'elseworlds');
-    return all.filter(item => item.kind !== 'event' && ['Peak', 'Essential', 'Recommended', 'Current'].includes(item.priority) && item.page !== 'elseworlds');
+    return all.filter(item => item.kind !== 'event' && ['Peak', 'Essential', 'Recommended', 'Current'].includes(item.priority) && !['elseworlds', 'max'].includes(item.page));
   }
 
   function renderRoadmapFamilies() {
@@ -713,10 +713,20 @@
     const alternate = filtered.filter(item => !item.categories.includes('Crossover') || item.categories.includes('Elseworlds') || item.categories.includes('MAX'));
     const marvelDc = filtered.filter(item => item.categories.includes('Marvel/DC'));
     const other = filtered.filter(item => item.categories.includes('Image/DC'));
-    document.getElementById('elseworlds').innerHTML = `${renderViewHeader('Outside the main timeline', 'Elseworlds & Crossovers', 'This page has no phase requirements. Alternate worlds, MAX books and intercompany crossovers are tracked independently.')}${renderFilters('elseworlds', base, { noPhase: true })}
-      ${renderStandaloneGroup('Alternate Marvel Worlds', 'Elseworlds, MAX and retellings.', alternate)}
+    document.getElementById('elseworlds').innerHTML = `${renderViewHeader('Outside the main timeline', 'Elseworlds & Crossovers', 'This page has no phase requirements. Alternate worlds and intercompany crossovers are tracked independently.')}${renderFilters('elseworlds', base, { noPhase: true })}
+      ${renderStandaloneGroup('Alternate Marvel Worlds', 'Elseworlds and retellings.', alternate)}
       ${renderStandaloneGroup('Marvel/DC Crossovers', 'The major meetings between both universes.', marvelDc)}
       ${renderStandaloneGroup('Other Publisher Crossovers', 'Important crossovers that do not belong to Marvel continuity.', other)}`;
+  }
+
+  function renderMax() {
+    const base = DATA.items.filter(item => item.page === 'max');
+    const filtered = filterItems(base, 'max', { ignoreMode: false });
+    const alt = filtered.filter(item => item.categories.includes('Alternate Universe'));
+    const street = filtered.filter(item => !item.categories.includes('Alternate Universe'));
+    document.getElementById('max').innerHTML = `${renderViewHeader('Mature-readers imprint', 'Marvel MAX', 'MAX books sit outside the phases and the Master Flow. Each is tracked independently on this page.')}${renderFilters('max', base, { noPhase: true })}
+      ${renderStandaloneGroup('Crime, espionage and horror', 'Punisher, Fury, Cage and other mature-readers street-level books.', street)}
+      ${renderStandaloneGroup('Alternate-universe MAX', 'MAX-imprint worlds that run apart from Earth-616.', alt)}`;
   }
 
   function renderStandaloneGroup(title, text, items) {
@@ -807,6 +817,7 @@
       case 'events': renderEvents(); break;
       case 'stories': renderStories(); break;
       case 'ultimate': renderUltimate(); break;
+      case 'max': renderMax(); break;
       case 'elseworlds': renderElseworlds(); break;
       case 'stats': renderStats(); break;
       case 'settings': renderSettings(); break;
@@ -868,7 +879,7 @@
   function jumpToItem(itemId) {
     const item = itemsById[itemId];
     if (!item) return;
-    currentView = item.page === 'ultimate' ? 'ultimate' : item.page === 'elseworlds' ? 'elseworlds' : 'master';
+    currentView = ['ultimate', 'elseworlds', 'max'].includes(item.page) ? item.page : 'master';
     openItems.add(itemId);
     setView(currentView);
     window.setTimeout(() => document.getElementById(`item-${itemId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
@@ -885,6 +896,7 @@
     if (!item) return;
     if (item.page === 'ultimate') { setView('ultimate'); return; }
     if (item.page === 'elseworlds') { setView('elseworlds'); return; }
+    if (item.page === 'max') { setView('max'); return; }
     const roadmapId = item.roadmapIds?.find(id => roadmapsById[id]) || activeRoadmap;
     activeRoadmap = roadmapId;
     activeRoadmapTab = item.kind === 'event' ? 'events' : item.priority === 'Optional' ? 'optional' : 'main';

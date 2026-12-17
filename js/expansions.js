@@ -806,8 +806,127 @@
     { id: 'street', title: 'Street and Legacy', roadmapIds: ['daredevil','elektra','jessica-jones','luke-cage','iron-fist','moon-knight','punisher','champions','legacy-heroes'] }
   ];
 
+  /* =====================================================
+     v4.2 EXPANSION: Phase 3-6 additions, Marvel MAX page
+     ===================================================== */
+  const S = (title, year, universe) => ensureSeries(title, year, universe);
+  const R = (sid, a, b) => range(sid, a, b);
+  const add = (id, title, writer, artists, years, priority, phaseId, order, roadmapIds, categories, summary, sections, extra = {}) =>
+    addItem({ id, title, writer, artists, years, priority, phaseId, order, roadmapIds, categories, summary, sections, ...extra });
+  const MAXP = { page: 'max' }, ELSE = { page: 'elseworlds' };
+
+  // Street level, Marvel Knights, horror
+  add('marvel-boy-morrison', 'Marvel Boy by Grant Morrison', 'Grant Morrison', ['J.G. Jones'], '2000–2001', 'Peak', 'phase-3', 356, ['avengers'], ['Marvel Boy', 'Noh-Varr', 'Marvel Knights'],
+    'Kree warrior Noh-Varr crashes into New York in Morrison’s razor-sharp Marvel Knights reinvention. He returns in Dark Avengers and Civil War tie-ins.',
+    [section('Complete miniseries', 'Peak', 'Main Run', R(S('Marvel Boy', 2000), 1, 6))]);
+  add('cage-azzarello', 'Cage by Brian Azzarello', 'Brian Azzarello', ['Richard Corben'], '2002', 'Recommended', null, 20, ['luke-cage'], ['Luke Cage', 'MAX'],
+    'A gritty Harlem crime story that strips Luke Cage back to the street-level hustler.',
+    [section('Complete miniseries', 'Recommended', 'Main Run', R(S('Cage', 2002), 1, 5))], MAXP);
+  add('heroes-for-hire-2006', 'Daughters of the Dragon and Heroes for Hire (2006)', 'Justin Gray & Jimmy Palmiotti', ['Khari Evans'], '2006–2007', 'Optional', 'phase-4', 466, ['iron-fist', 'luke-cage'], ['Heroes for Hire', 'Misty Knight', 'Colleen Wing'],
+    'Misty Knight and Colleen Wing run a mercenary agency. Heroes for Hire #1–5 are Civil War tie-ins.',
+    [section('Samurai Bullets', 'Optional', 'Prelude', R(S('Daughters of the Dragon', 2006), 1, 6)), section('Heroes for Hire', 'Optional', 'Main Run', R(S('Heroes for Hire', 2006), 1, 15))]);
+  add('master-of-kung-fu-hellfire', 'Master of Kung Fu: Hellfire Apocalypse', 'Doug Moench', ['Paul Gulacy'], '2002–2003', 'Optional', null, 21, ['iron-fist'], ['Shang-Chi', 'MAX'],
+    'Moench and Gulacy reunite for a Shang-Chi story. Mixed reception; the definitive Shang-Chi run is 1970s.',
+    [section('Complete miniseries', 'Optional', 'Main Run', R(S('Master of Kung Fu: Hellfire Apocalypse', 2002), 1, 6))], MAXP);
+  add('taskmaster-van-lente', 'Taskmaster by Fred Van Lente', 'Fred Van Lente', ['Jefte Palo'], '2010', 'Optional', 'phase-6', 609, ['avengers'], ['Taskmaster'],
+    'Taskmaster’s origin is rewritten in a globe-trotting spotlight miniseries.',
+    [section('Complete miniseries', 'Optional', 'Main Run', R(S('Taskmaster', 2010), 1, 4))]);
+  add('man-thing-2004', 'Man-Thing: Whatever Knows Fear', 'Hans Rodionoff', ['Kyle Hotz'], '2004', 'Optional', 'phase-4', 425, [], ['Man-Thing', 'Horror'],
+    'A moody swamp-horror miniseries tied to the Man-Thing film.',
+    [section('Complete miniseries', 'Optional', 'Main Run', R(S('Man-Thing', 2004), 1, 3))]);
+  add('dead-of-night-werewolf-by-night', 'Dead of Night Featuring Werewolf by Night', 'Duane Swierczynski', ['Mico Suayan'], '2009', 'Optional', null, 22, [], ['Werewolf by Night', 'MAX', 'Horror'],
+    'A pulpy, bloody MAX horror revival of Jack Russell.',
+    [section('Complete miniseries', 'Optional', 'Main Run', R(S('Dead of Night Featuring Werewolf by Night', 2009), 1, 4))], MAXP);
+  add('morbius-keatinge', 'Morbius: The Living Vampire (2013)', 'Joe Keatinge', ['Richard Elson'], '2013', 'Optional', 'phase-6', 699, ['spider-man'], ['Morbius', 'Spider-Man'],
+    'Morbius becomes a Superior-era vampire hunter. Superior Spider-Man guests in #6–7.',
+    [section('Complete series', 'Optional', 'Main Run', R(S('Morbius: The Living Vampire', 2013), 1, 9))]);
+  add('moon-knight-bendis', 'Moon Knight by Bendis and Maleev', 'Brian Michael Bendis', ['Alex Maleev'], '2011–2012', 'Recommended', 'phase-6', 628, ['moon-knight'], ['Moon Knight', 'Marc Spector'],
+    'Marc Spector confronts his identities and the Avengers in a Maleev-drawn psychological run.',
+    [section('Moon Knight', 'Recommended', 'Main Run', R(S('Moon Knight', 2011), 1, 12)), section('Shadowland: Moon Knight', 'Optional', 'Tie-in', R(S('Shadowland: Moon Knight', 2010), 1, 3))]);
+
+  // X-Men
+  add('x-statix-milligan', 'X-Statix by Peter Milligan and Mike Allred', 'Peter Milligan', ['Mike Allred'], '2001–2004', 'Peak', 'phase-3', 393, ['x-force', 'x-men'], ['X-Statix', 'X-Force'],
+    'Celebrity mutants chase fame and die doing it in the sharpest satire of Marvel’s mutant books. Includes the X-Statix vs. the Avengers arc.',
+    [section('Final X-Force issues', 'Peak', 'Prelude', R(S('X-Force', 1991), 116, 129)), section('X-Statix', 'Peak', 'Main Run', R(S('X-Statix', 2002), 1, 26))]);
+  add('wolverine-xmen-aaron', 'Wolverine and the X-Men by Jason Aaron', 'Jason Aaron', ['Chris Bachalo'], '2011–2014', 'Peak', 'phase-6', 640, ['wolverine', 'x-men'], ['Wolverine', 'Jean Grey School'],
+    'Wolverine and Kitty Pryde open the Jean Grey School in an anarchic, funny post-Schism X-Men run.',
+    [section('Main run', 'Peak', 'Main Run', R(S('Wolverine and the X-Men', 2011), 1, 42)), section('Alpha and Omega', 'Recommended', 'Prelude', R(S('Wolverine and the X-Men: Alpha & Omega', 2011), 1, 5))]);
+  add('x-men-carey', 'X-Men and X-Men: Legacy by Mike Carey', 'Mike Carey', [], '2006–2011', 'Recommended', 'phase-4', 456, ['x-men'], ['X-Men', 'Rogue', 'Gambit', 'Professor X'],
+    'Carey’s long run follows Xavier’s search for lost students, then Rogue and Gambit through Utopia and Second Coming.',
+    [section('X-Men #188–207', 'Recommended', 'Main Run', R(S('X-Men', 1991), 188, 207)), section('X-Men: Legacy', 'Recommended', 'Main Run', R(S('X-Men Legacy', 2008), 208, 260))]);
+  add('exiles-winick', 'Exiles by Judd Winick', 'Judd Winick', ['Mike McKone'], '2001–2004', 'Recommended', null, 60, ['x-men'], ['Exiles', 'Alternate Universe', 'Elseworlds'],
+    'A team of mutants hops between alternate Earths to repair broken timelines.',
+    [section('Blink', 'Recommended', 'Prelude', R(S('Blink', 2001), 1, 4)), section('Winick era', 'Recommended', 'Alternate Universe', R(S('Exiles', 2001), 1, 37)), section('Finale', 'Optional', 'Alternate Universe', R(S('X-Men: Die by the Sword', 2007), 1, 5))], ELSE);
+
+  // Avengers family
+  add('agents-of-atlas', 'Agents of Atlas by Jeff Parker', 'Jeff Parker', ['Leonard Kirk'], '2006–2010', 'Peak', 'phase-4', 463, ['avengers'], ['Agents of Atlas', 'Jimmy Woo'],
+    'A 1950s secret team returns for a pulp-adventure run that becomes a Dark Reign-era secret empire.',
+    [section('2006 miniseries', 'Peak', 'Main Run', R(S('Agents of Atlas', 2006), 1, 6)), section('2009 series', 'Recommended', 'Main Run', R(S('Agents of Atlas', 2009), 1, 11)), section('Atlas', 'Optional', 'Companion', R(S('Atlas', 2010), 1, 5)), section('Avengers vs. Atlas', 'Optional', 'Companion', R(S('Avengers vs. Atlas', 2010), 1, 4))]);
+  add('captain-britain-mi13', 'Captain Britain and MI13', 'Paul Cornell', ['Leonard Kirk'], '2008–2009', 'Peak', 'phase-5', 562, ['avengers'], ['Captain Britain', 'MI13', 'Black Knight', 'Blade', 'Dracula'],
+    'Britain’s defenders face Skrull invasion, Dracula and Doom. A Secret Invasion tie-in that becomes a classic.',
+    [section('Complete series', 'Peak', 'Main Run', [...R(S('Captain Britain and MI13', 2008), 1, 15), ensureIssue(S('Captain Britain and MI13', 2008), 'Annual 1')])]);
+  add('incredible-hercules', 'Incredible Hercules by Pak and Van Lente', 'Greg Pak & Fred Van Lente', ['Khoi Pham', 'Rafa Sandoval'], '2008–2010', 'Peak', 'phase-5', 525, ['thor'], ['Hercules', 'Amadeus Cho'],
+    'Hercules and Amadeus Cho face gods, Eternals and monsters in a fast, funny continuity romp.',
+    [section('Complete series', 'Peak', 'Main Run', R(S('Incredible Hercules', 2008), 112, 141))]);
+  add('chaos-war', 'Chaos War', 'Greg Pak & Fred Van Lente', ['Khoi Pham'], '2010–2011', 'Recommended', 'phase-6', 620, ['thor', 'hulk'], ['Chaos King', 'Hercules'],
+    'The Chaos King erases reality and the dead rise. Finale to Incredible Hercules.',
+    [section('Core miniseries', 'Recommended', 'Core Chapter', R(S('Chaos War', 2010), 1, 5))], { kind: 'event' });
+  add('avengers-initiative', 'Avengers: The Initiative', 'Dan Slott & Christos Gage', [], '2007–2010', 'Recommended', 'phase-5', 500, ['avengers'], ['Initiative', 'Camp Hammond'],
+    'Civil War’s superhero registration becomes a boot camp and a state-by-state team program.',
+    [section('Main run', 'Recommended', 'Main Run', [...R(S('Avengers: The Initiative', 2007), 1, 35), ensureIssue(S('Avengers: The Initiative', 2007), 'Annual 1')])]);
+  add('avengers-academy', 'Avengers Academy by Christos Gage', 'Christos Gage', ['Mike McKone', 'Tom Grummett'], '2010–2013', 'Recommended', 'phase-6', 631, ['avengers'], ['Avengers Academy', 'Young Heroes'],
+    'Teenage ex-villain test subjects are trained by Hank Pym and Tigra, with Fear Itself fallout.',
+    [section('Main run', 'Recommended', 'Main Run', [...R(S('Avengers Academy', 2010), 1, 14), ensureIssue(S('Avengers Academy', 2010), '14.1'), ...R(S('Avengers Academy', 2010), 15, 39)])]);
+  add('avengers-arena', 'Avengers Arena and Avengers Undercover', 'Dennis Hopeless', ['Kev Walker'], '2013–2014', 'Recommended', 'phase-6', 697, ['avengers'], ['Avengers Arena', 'Avengers Academy'],
+    'The Academy students are trapped in a deadly arena, then hunted by the Masters of Evil.',
+    [section('Avengers Arena', 'Recommended', 'Main Run', R(S('Avengers Arena', 2012), 1, 18)), section('Avengers Undercover', 'Optional', 'Sequel', R(S('Avengers Undercover', 2014), 1, 10))]);
+  add('secret-avengers-ellis-remender', 'Secret Avengers by Warren Ellis and Rick Remender', 'Warren Ellis & Rick Remender', [], '2011–2013', 'Recommended', 'phase-6', 616, ['avengers'], ['Secret Avengers', 'Hawkeye'],
+    'Ellis’s six self-contained issues, then Remender’s Hawkeye-led spy-science run with AvX tie-ins in #26–28.',
+    [section('Warren Ellis', 'Recommended', 'Main Run', R(S('Secret Avengers', 2010), 16, 21)), section('Rick Remender', 'Recommended', 'Main Run', [ensureIssue(S('Secret Avengers', 2010), '21.1'), ...R(S('Secret Avengers', 2010), 22, 37)])]);
+  add('supreme-power-straczynski', 'Supreme Power by J. Michael Straczynski', 'J. Michael Straczynski', ['Gary Frank'], '2003–2005', 'Recommended', null, 23, [], ['Supreme Power', 'Squadron Supreme', 'MAX', 'Alternate Universe'],
+    'A realistic, morally grey rewrite of the Squadron Supreme in the MAX imprint.',
+    [section('Supreme Power', 'Recommended', 'Alternate Universe', R(S('Supreme Power', 2003, 'Earth-31916'), 1, 18)), section('Hyperion', 'Optional', 'Companion', R(S('Supreme Power: Hyperion', 2005, 'Earth-31916'), 1, 5)), section('Nighthawk', 'Optional', 'Companion', R(S('Supreme Power: Nighthawk', 2005, 'Earth-31916'), 1, 6))], MAXP);
+
+  // Cosmic, gods, Hulk
+  add('loki-agent-of-asgard', 'Loki: Agent of Asgard', 'Al Ewing', ['Lee Garbett'], '2014–2015', 'Peak', 'phase-6', 708, ['thor'], ['Loki', 'Asgard'],
+    'Loki tries to rewrite his story as an Asgardian agent. Ties into Original Sin and AXIS.',
+    [section('Complete series', 'Peak', 'Main Run', R(S('Loki: Agent of Asgard', 2014), 1, 17))]);
+  add('indestructible-hulk-waid', 'Indestructible Hulk by Mark Waid', 'Mark Waid', ['Leinil Francis Yu'], '2012–2014', 'Recommended', 'phase-6', 682, ['hulk'], ['Hulk', 'Bruce Banner'],
+    'Banner works for S.H.I.E.L.D. as a scientist. #11–15 follow Age of Ultron; #16–19 tie into Inhumanity.',
+    [section('Complete series', 'Recommended', 'Main Run', R(S('Indestructible Hulk', 2012), 1, 20))]);
+  add('skaar-pak', 'Skaar: Son of Hulk', 'Greg Pak', ['Ron Garney'], '2008–2009', 'Optional', 'phase-5', 533, ['hulk'], ['Skaar', 'Planet Hulk'],
+    'Hulk’s son Skaar fights for Sakaar after World War Hulk.',
+    [section('Complete series', 'Optional', 'Main Run', R(S('Skaar: Son of Hulk', 2008), 1, 12))]);
+  add('eternals-gaiman', 'Eternals by Neil Gaiman and John Romita Jr.', 'Neil Gaiman', ['John Romita Jr.'], '2006–2007', 'Recommended', 'phase-4', 473, ['cosmic'], ['Eternals', 'Celestials'],
+    'A Civil War-era story of Eternals who forgot their own history.',
+    [section('Complete miniseries', 'Recommended', 'Main Run', R(S('Eternals', 2006), 1, 7))]);
+  add('eternals-knauf', 'Eternals by Daniel and Charles Knauf', 'Charles Knauf & Daniel Knauf', ['Daniel Acuña'], '2008–2009', 'Optional', 'phase-5', 556, ['cosmic'], ['Eternals', 'Celestials'],
+    'The Eternals meet the wider Marvel heroes in a follow-up miniseries.',
+    [section('Complete series', 'Optional', 'Main Run', [...R(S('Eternals', 2008), 1, 9), ensureIssue(S('Eternals', 2008), 'Annual 1')])]);
+  add('angela-asgards-assassin', 'Angela: Asgard’s Assassin', 'Kieron Gillen', [], '2014–2015', 'Optional', 'phase-6', 709, ['thor'], ['Angela'],
+    'Angela is dragged into Asgard’s politics after Original Sin.',
+    [section('Complete series', 'Optional', 'Main Run', R(S('Angela: Asgard’s Assassin', 2014), 1, 6))]);
+
+  // Elseworlds
+  add('marvel-zombies-kirkman', 'Marvel Zombies by Robert Kirkman and Sean Phillips', 'Robert Kirkman', ['Sean Phillips'], '2005–2008', 'Recommended', null, 61, [], ['Marvel Zombies', 'Alternate Universe', 'Elseworlds'],
+    'A zombie plague eats through an alternate Marvel Universe. The origin is Ultimate Fantastic Four #21–23.',
+    [section('Origin', 'Recommended', 'Prelude', R(S('Ultimate Fantastic Four', 2004, 'Earth-1610'), 21, 23)), section('Marvel Zombies', 'Recommended', 'Alternate Universe', R(S('Marvel Zombies', 2005, 'Earth-2149'), 1, 5)), section('Marvel Zombies 2', 'Optional', 'Alternate Universe', R(S('Marvel Zombies 2', 2007, 'Earth-2149'), 1, 5))], ELSE);
+  add('killraven-davis', 'Killraven by Alan Davis', 'Alan Davis', ['Alan Davis'], '2002', 'Recommended', null, 62, [], ['Killraven', 'Alternate Universe', 'Elseworlds'],
+    'A modern reboot of the War of the Worlds rebel fighting Martian occupation.',
+    [section('Complete miniseries', 'Recommended', 'Alternate Universe', R(S('Killraven', 2002, 'Earth-691'), 1, 6))], ELSE);
+
+  // Placement fixes from the v4.2 audit
+  attach('black-widow-pale-little-spider', { order: 375 });
+  attach('spider-man-brand-new-day', { order: 545 });
+  attach('black-panther-doomwar', { order: 608 });
+  attach('daredevil-brubaker', { phaseId: 'phase-4', order: 465 });
+  attach('daredevil-shadowland', { title: 'Shadowland and Daredevil: Reborn' });
+
+  // MAX titles get their own page
+  D.items.forEach(item => { if (item.page === 'elseworlds' && item.categories.includes('MAX')) item.page = 'max'; });
+
   D.schemaVersion = 4;
-  D.dataVersion = '2026.06.28-v4-interleaved';
+  D.dataVersion = '2026.12.16-v4.2-expanded';
 
   // Recalculate lightweight audit counts after expansion.
   const errors = [];
